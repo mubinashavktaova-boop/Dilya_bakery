@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dilya Bakery — домашняя выпечка</title>
+<style>
+:root{--bg:#fff8f0;--card:#ffffff;--text:#3b2a20;--muted:#7a6558;--accent:#c4683a;--accent-text:#ffffff;--line:#f0dfcf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241a14;--card:#33261e;--text:#f6e9dc;--muted:#c1ab9b;--accent:#e08a5c;--accent-text:#2a1a10;--line:#4a382c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header{padding:48px 0 28px;text-align:center}
+header h1{font-size:2.4rem;margin:0 0 6px;color:var(--accent)}
+header p{margin:0 auto 20px;max-width:30ch;color:var(--muted);font-size:1.05rem}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);text-decoration:none;font-family:system-ui,sans-serif;font-weight:600;padding:12px 22px;border-radius:999px}
+h2{font-size:1.5rem;margin:12px 0 14px}
+.grid{display:grid;gap:14px;padding-bottom:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ph{height:120px;border-radius:12px;background:var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-family:system-ui,sans-serif;font-size:.85rem;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h3{margin:0;font-size:1.15rem}
+.price{font-family:system-ui,sans-serif;font-weight:700;color:var(--accent);white-space:nowrap}
+.card p{margin:6px 0 14px;color:var(--muted);font-size:.95rem}
+.card .btn{padding:9px 18px;font-size:.9rem}
+.how{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:36px}
+.how ol{margin:0;padding-left:20px}
+footer{text-align:center;color:var(--muted);font-family:system-ui,sans-serif;font-size:.85rem;padding:0 0 32px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Dilya Bakery</h1>
+<p>Свежая выпечка, испечённая с любовью. Выберите и закажите в Telegram.</p>
+<a class="btn" id="mainOrder" href="#">Заказать в Telegram</a>
+</header>
+
+<h2>Наш ассортимент</h2>
+<div class="grid" id="grid"></div>
+
+<h2>Как заказать</h2>
+<div class="how"><ol>
+<li>Выберите выпечку и нажмите «Заказать».</li>
+<li>Откроется наш Telegram с готовым сообщением.</li>
+<li>Напишите количество и время, мы подтвердим заказ.</li>
+</ol></div>
+</div>
+<footer>© Dilya Bakery</footer>
+
+<script>
+// ИЗМЕНИТЕ ЗДЕСЬ: ваш Telegram без @ и ваш ассортимент
+var TG_USER = "YOUR_TELEGRAM";
+var PRODUCTS = [
+ {name:"Круассан с маслом", price:"15 000 сум", desc:"Слоёный, хрустящий, на сливочном масле."},
+ {name:"Самса с мясом", price:"12 000 сум", desc:"Сочная начинка, румяное слоёное тесто."},
+ {name:"Булочка с корицей", price:"14 000 сум", desc:"Мягкая, ароматная, с карамельной глазурью."},
+ {name:"Медовый торт (1 кг)", price:"180 000 сум", desc:"Нежные коржи и сметанный крем."}
+];
+function link(text){return "https://t.me/"+TG_USER+"?text="+encodeURIComponent(text);}
+document.getElementById("mainOrder").href = link("Здравствуйте! Хочу заказать выпечку в Dilya Bakery.");
+var g = document.getElementById("grid");
+PRODUCTS.forEach(function(p){
+ var c = document.createElement("div"); c.className="card";
+ c.innerHTML = '<div class="ph">Фото</div><div class="row"><h3></h3><span class="price"></span></div><p></p><a class="btn" target="_blank" rel="noopener">Заказать</a>';
+ c.querySelector("h3").textContent = p.name;
+ c.querySelector(".price").textContent = p.price;
+ c.querySelector("p").textContent = p.desc;
+ c.querySelector("a").href = link("Здравствуйте! Хочу заказать: "+p.name);
+ g.appendChild(c);
+});
+</script>
+</body>
+</html>
